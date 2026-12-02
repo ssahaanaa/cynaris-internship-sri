@@ -1,0 +1,27 @@
+.navigation{
+      display: flex;
+      justify-content:left;
+      align-items: center;
+      flex-wrap: wrap;
+      background: lightblue;
+      padding: 3px 5px;
+    
+    }
+ .links { display: flex;
+     gap: 15px; }
+     a { color: black;
+         text-decoration: none;
+          transition: 0.3s; }
+    a:hover { color: darkslateblue; }
+main { display: grid;
+     grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+       padding: 15px; }
+    .card { border: 1px solid black;
+         padding: 20px; 
+         transition: 0.3s; }
+    .card:hover { background: lightblue;
+         transform: scale(1.03); }
+
+    @media (max-width: 600px) { main { grid-template-columns: 1fr; } }
+
