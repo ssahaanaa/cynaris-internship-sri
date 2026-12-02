@@ -1,27 +1,114 @@
-.navigation{
-      display: flex;
-      justify-content:left;
-      align-items: center;
-      flex-wrap: wrap;
-      background: lightblue;
-      padding: 3px 5px;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    background: #f4f4f4;
     
+}
+header {
+    background: lightblue;
+    text-align: center;
+    padding: 1rem;
+}
+
+nav {
+    background: #333;
+    padding: 0.5rem;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: lightblue;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.card {
+    background: white;
+    border: 0.0625rem solid #ccc;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: lightblue;
+    transform: scale(1.02);
+}
+
+button {
+    padding: 0.625rem 1rem;
+    background: darkgrey;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: gray;
+}
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+    nav ul {
+        flex-direction: row;
+        justify-content: center;
     }
- .links { display: flex;
-     gap: 15px; }
-     a { color: black;
-         text-decoration: none;
-          transition: 0.3s; }
-    a:hover { color: darkslateblue; }
-main { display: grid;
-     grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-       padding: 15px; }
-    .card { border: 1px solid black;
-         padding: 20px; 
-         transition: 0.3s; }
-    .card:hover { background: lightblue;
-         transform: scale(1.03); }
 
-    @media (max-width: 600px) { main { grid-template-columns: 1fr; } }
+    main {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
+    article {
+        grid-column: span 2;
+    }
+
+    footer {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 75rem) {
+    main {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 75rem;
+        margin: auto;
+    }
+
+    article {
+        grid-column: span 1;
+    }
+
+    footer {
+        grid-column: span 3;
+    }
+}
