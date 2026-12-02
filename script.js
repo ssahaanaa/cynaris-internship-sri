@@ -26,5 +26,5 @@ document.getElementById("total").textContent = total;
 
 document.getElementById("show").addEventListener("click", () => {
     document.getElementById("Info").innerHTML =
-        students.map(s => `<p>${s.name} - ${s.marks}</p>`).join("");
+        students.map(s => `<p>${s.name}</p>`).join("");
 });
