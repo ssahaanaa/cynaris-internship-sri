@@ -22,23 +22,9 @@ document.getElementById("details").innerHTML =
 document.getElementById("passed").textContent =
     passed.map(s => s.name).join(", ");
 
-document.getElementById("names").textContent = names.join(", ");
-
 document.getElementById("total").textContent = total;
 
-let count = 0;
-const display = document.getElementById("count");
-document.getElementById("increase").addEventListener("click", () => {
-    count++;
-    display.textContent = count;
-});
-
-document.getElementById("decrease").addEventListener("click", () => {
-    count--;
-    display.textContent = count;
-});
-
-document.getElementById("reset").addEventListener("click", () => {
-    count = 0;
-    display.textContent = count;
+document.getElementById("show").addEventListener("click", () => {
+    document.getElementById("Info").innerHTML =
+        students.map(s => `<p>${s.name} - ${s.marks}</p>`).join("");
 });
