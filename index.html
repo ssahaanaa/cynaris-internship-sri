@@ -11,6 +11,10 @@
 
     <nav>
       <ul>
+        <label>
+          <input type="checkbox" id="theme" />
+          Dark Mode
+        </label>
         <li><a href="#home">Home</a></li>
         <li><a href="#students">Students</a></li>
       </ul>
@@ -24,16 +28,19 @@
 
       <section id="students" class="card">
         <h2>Student Details</h2>
+
         <div id="details"></div>
 
         <h3>Passed Students</h3>
         <p id="passed"></p>
 
-        <h3>Student Names</h3>
-        <p id="names"></p>
-
         <h3>Total Marks</h3>
         <p id="total"></p>
+
+        <h3>Pass Percentage</h3>
+        <div class="progress">
+          <div class="progress-bar"></div>
+        </div>
       </section>
 
       <aside class="card">

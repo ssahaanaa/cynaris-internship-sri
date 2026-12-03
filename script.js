@@ -19,8 +19,9 @@ console.log(first, second);
 document.getElementById("details").innerHTML =
     students.map(s => `<p>${s.name} - ${s.marks}</p>`).join("");
 
-document.getElementById("passed").textContent =
-    passed.map(s => s.name).join(", ");
+document.getElementById("passed").textContent = passed.map(s => s.name).join(", ");
+const percentage = (passed.length / students.length) * 100;
+document.querySelector(".progress-bar").style.width = percentage + "%";
 
 document.getElementById("total").textContent = total;
 
