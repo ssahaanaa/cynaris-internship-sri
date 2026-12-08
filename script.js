@@ -137,3 +137,115 @@ document.getElementById("asyncBtn").addEventListener(
     "click",
     fetchUsersWithAsync
 );
+
+const todoForm = document.querySelector("#todoForm");
+const todoInput = document.querySelector("#todoInput");
+const todoList = document.querySelector("#todoList");
+
+let todos = [];
+
+try {
+    todos = JSON.parse(localStorage.getItem("todos")) || [];
+} catch (error) {
+    todos = [];
+}
+
+const saveTodos = () => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+};
+
+const createTodo = (todo) => {
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    const completeBtn = document.createElement("button");
+    const deleteBtn = document.createElement("button");
+
+    li.dataset.id = todo.id;
+
+    span.textContent = todo.text;
+
+    completeBtn.textContent = todo.completed ? "Undo" : "Complete";
+    completeBtn.classList.add("complete-btn");
+
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("delete-btn");
+
+    if (todo.completed) {
+        li.classList.add("completed");
+    }
+
+    li.appendChild(span);
+    li.appendChild(completeBtn);
+    li.appendChild(deleteBtn);
+
+    todoList.appendChild(li);
+};
+
+const displayTodos = () => {
+    while (todoList.firstChild) {
+        todoList.removeChild(todoList.firstChild);
+    }
+
+    todos.forEach(todo => createTodo(todo));
+};
+
+const addTodo = (task) => {
+    const newTodo = {
+        id: Date.now().toString() + Math.random().toString(16).slice(2),
+        text: task,
+        completed: false
+    };
+
+    todos.push(newTodo);
+
+    saveTodos();
+    createTodo(newTodo);
+};
+
+todoForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const task = todoInput.value.trim();
+
+    if (task === "") {
+        return;
+    }
+
+    addTodo(task);
+    todoInput.value = "";
+});
+
+todoList.addEventListener("click", (event) => {
+    const li = event.target.closest("li");
+
+    if (!li || !todoList.contains(li)) {
+        return;
+    }
+
+    const todoId = li.dataset.id;
+
+    if (event.target.classList.contains("complete-btn")) {
+        const todo = todos.find(todo => todo.id === todoId);
+
+        if (todo) {
+            todo.completed = !todo.completed;
+
+            li.classList.toggle("completed");
+
+            event.target.textContent =
+                todo.completed ? "Undo" : "Complete";
+
+            saveTodos();
+        }
+    }
+
+    if (event.target.classList.contains("delete-btn")) {
+        todos = todos.filter(todo => todo.id !== todoId);
+
+        todoList.removeChild(li);
+
+        saveTodos();
+    }
+});
+
+displayTodos();
