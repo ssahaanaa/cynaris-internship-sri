@@ -90,7 +90,6 @@ main {
     margin-top: 1rem;
 }
 
-
 .card {
     background-color: white;
     color: black;
@@ -105,7 +104,6 @@ main {
     transform: scale(1.02);
 }
 
-
 .feature-container {
     display: grid;
     grid-template-columns: 1fr;
@@ -118,7 +116,6 @@ main {
     border-radius: 8px;
     text-align: center;
 }
-
 
 .testimonials {
     background-color: #e6e6e6;
@@ -138,7 +135,6 @@ main {
     border-radius: 8px;
 }
 
-
 .spinner {
     width: 25px;
     height: 25px;
@@ -154,7 +150,6 @@ main {
     }
 }
 
-
 .progress {
     background-color: lightgray;
     height: 12px;
@@ -164,9 +159,9 @@ main {
 .progress-bar {
     background-color: steelblue;
     height: 12px;
-    width: 66.67%;
+    width: 0;
     border-radius: 10px;
-    animation: load 2s;
+    animation: load 2s forwards;
 }
 
 @keyframes load {
@@ -204,6 +199,15 @@ body:has(#theme:checked) .testimonials {
     color: white;
 }
 
+body:has(#theme:checked) .review {
+    background-color: #555;
+    color: white;
+}
+
+body:has(#theme:checked) #apiResults p {
+    background-color: #555;
+    color: white;
+}
 
 button {
     padding: 0.625rem 1rem;
@@ -211,12 +215,24 @@ button {
     border: none;
     border-radius: 0.25rem;
     cursor: pointer;
+    margin: 0.5rem 0.5rem 0.5rem 0;
 }
 
 button:hover {
     background-color: gray;
 }
 
+#apiResults p {
+    background-color: #f4f4f4;
+    padding: 0.75rem;
+    border-radius: 5px;
+    margin: 0.5rem 0;
+}
+
+#apiStatus {
+    color: steelblue;
+    font-weight: bold;
+}
 
 h2::before {
     content: "\2605 ";
@@ -228,14 +244,12 @@ h2::after {
     color: steelblue;
 }
 
-
 footer {
     background-color: #333;
     color: white;
     text-align: center;
     padding: 0.75rem;
 }
-
 
 @media (min-width: 48rem) {
     nav {
@@ -246,6 +260,7 @@ footer {
 
     nav ul {
         flex-direction: row;
+        flex-wrap: wrap;
     }
 
     .feature-container {
