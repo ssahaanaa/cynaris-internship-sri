@@ -209,6 +209,11 @@ body:has(#theme:checked) #apiResults p {
     color: white;
 }
 
+body:has(#theme:checked) #todoList li {
+    background-color: #555;
+    color: white;
+}
+
 button {
     padding: 0.625rem 1rem;
     background-color: darkgrey;
@@ -232,6 +237,54 @@ button:hover {
 #apiStatus {
     color: steelblue;
     font-weight: bold;
+}
+
+#todoForm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#todoInput {
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+#todoList {
+    list-style: none;
+    padding: 0;
+}
+
+#todoList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #f4f4f4;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border-radius: 5px;
+}
+
+#todoList li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+#todoList li.completed span {
+    text-decoration: line-through;
+    color: gray;
+}
+
+#todoList button {
+    margin: 0;
+}
+
+#todoList .delete-btn {
+    background-color: #e57373;
+    color: white;
 }
 
 h2::before {
@@ -277,6 +330,14 @@ footer {
 
     .hero {
         padding: 5rem 2rem;
+    }
+
+    #todoForm {
+        flex-direction: row;
+    }
+
+    #todoInput {
+        flex: 1;
     }
 }
 
