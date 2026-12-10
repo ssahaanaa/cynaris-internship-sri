@@ -1,0 +1,183 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #6558a5;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1 {
+    margin-bottom: 0.5rem;
+}
+
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 2rem auto;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.7rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    color: #777;
+    margin-bottom: 0.8rem;
+}
+
+.card h2 {
+    color: #6558a5;
+    font-size: 1.8rem;
+}
+
+.expense-form,
+.expense-list {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.7rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    margin-bottom: 1.2rem;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 0.4rem;
+    font-size: 1rem;
+    min-width: 0;
+}
+
+button {
+    background-color: #6558a5;
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+button:hover {
+    background-color: #504488;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.expense-details h3 {
+    margin-bottom: 0.4rem;
+}
+
+.expense-details p {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.expense-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.expense-amount {
+    color: #d9534f;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    background-color: #e05252;
+    padding: 0.5rem 0.8rem;
+}
+
+.delete-btn:hover {
+    background-color: #bd3030;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 1.5rem;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+    main {
+        width: 94%;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 1.5rem 1rem;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .expense-form,
+    .expense-list {
+        padding: 1rem;
+    }
+
+    .expense-item {
+        align-items: flex-start;
+    }
+
+    .expense-right {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+}
