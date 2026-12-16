@@ -12,3 +12,7 @@ Route::get('/about', function () {
 })->name('about');
 
 Route::resource('students', StudentController::class);
+
+use App\Http\Controllers\PostController;
+
+Route::resource('posts', PostController::class);
