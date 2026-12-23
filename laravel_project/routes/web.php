@@ -15,6 +15,9 @@ Route::get('/about', function () {
     return view('about', ['title' => 'About']);
 })->name('about');
 
+// API Demo page
+Route::view('/api-demo', 'api-demo')->name('api-demo');
+
 // Dashboard
 Route::get('/dashboard', function () {
     return view('dashboard');
