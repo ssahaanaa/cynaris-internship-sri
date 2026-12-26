@@ -1,9 +1,9 @@
-
 <?php
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -15,8 +15,11 @@ Route::get('/about', function () {
     return view('about', ['title' => 'About']);
 })->name('about');
 
-// API Demo page
 Route::view('/api-demo', 'api-demo')->name('api-demo');
+
+// Public project listing
+Route::get('/projects', [ProjectController::class, 'index'])
+    ->name('projects.index');
 
 // Dashboard
 Route::get('/dashboard', function () {
@@ -25,22 +28,27 @@ Route::get('/dashboard', function () {
 
 // Protected routes
 Route::middleware('auth')->group(function () {
-
-    // Student CRUD
     Route::resource('students', StudentController::class);
-
-    // Blog CRUD
     Route::resource('posts', PostController::class);
 
-    // Profile routes
-    Route::get('/profile', [ProfileController::class, 'edit'])
-        ->name('profile.edit');
+    Route::get('/projects/create', [ProjectController::class, 'create'])
+        ->name('projects.create');
 
-    Route::patch('/profile', [ProfileController::class, 'update'])
-        ->name('profile.update');
+    Route::post('/projects', [ProjectController::class, 'store'])
+        ->name('projects.store');
 
-    Route::delete('/profile', [ProfileController::class, 'destroy'])
-        ->name('profile.destroy');
+    Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])
+        ->name('projects.edit');
+
+    Route::put('/projects/{project}', [ProjectController::class, 'update'])
+        ->name('projects.update');
+
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])
+        ->name('projects.destroy');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__ . '/auth.php';
