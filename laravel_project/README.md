@@ -113,7 +113,7 @@ Base URL: `http://127.0.0.1:8000/api`
 
 Created `PostResource.php` to format post data into JSON responses.
 
-Post response fields:
+Example response:
 
 ```json
 {
@@ -127,7 +127,7 @@ Post response fields:
 
 ### API Request Examples
 
-**1. Create a Post**
+**Create a Post**
 
 POST `/api/posts`
 
@@ -138,7 +138,7 @@ POST `/api/posts`
 }
 ```
 
-**2. Update a Post**
+**Update a Post**
 
 PUT `/api/posts/1`
 
@@ -149,7 +149,7 @@ PUT `/api/posts/1`
 }
 ```
 
-**3. Login**
+**Login**
 
 POST `/api/login`
 
@@ -222,3 +222,181 @@ Verified the API through the frontend:
 - JavaScript Fetch API
 - JSON
 - CORS
+
+---
+
+## Week 4 - Day 3: Deployment
+
+### Overview
+
+Prepared the Laravel application for production deployment and documented the deployment procedure for shared hosting environments such as Hostinger.
+
+**Deployment status:** Production configuration and Laravel optimization completed locally. Live hosting deployment is pending because hosting access has not been provided.
+
+### Production Environment Configuration
+
+Prepared a production environment template in `.env.example`.
+
+Production settings include:
+
+```env
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://your-domain.com
+```
+
+Configured production database and mail environment variables using placeholders.
+
+Actual production credentials must be supplied through the hosting environment and must not be committed to GitHub.
+
+### Laravel Optimization
+
+Successfully executed the following Artisan commands:
+
+```bash
+php artisan optimize
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+These commands prepare Laravel configuration, routes and views for production.
+
+To clear cached files during development:
+
+```bash
+php artisan optimize:clear
+```
+
+### Hostinger Deployment Procedure
+
+The following steps describe the planned deployment process for Hostinger shared hosting.
+
+**1. Prepare the hosting environment**
+
+- Create a hosting account and connect a domain.
+- Select a PHP version compatible with the Laravel application.
+- Create a MySQL database and database user.
+- Enable the required PHP extensions.
+
+**2. Upload Laravel application files**
+
+Upload the Laravel application using FTP or SSH.
+
+Recommended folder structure:
+
+```text
+/home/username/
+    laravel_project/
+        app/
+        bootstrap/
+        config/
+        database/
+        resources/
+        routes/
+        storage/
+        vendor/
+        artisan
+        .env
+
+    public_html/
+        index.php
+        .htaccess
+        build/
+        css/
+        js/
+```
+
+Keep application files outside the publicly accessible directory wherever possible. Configure the web server document root to point to Laravel's `public` directory.
+
+**3. Configure production environment**
+
+Create the production `.env` file on the server and configure:
+
+- APP_ENV=production
+- APP_DEBUG=false
+- APP_URL with the actual domain
+- MySQL database credentials
+- Mail server credentials
+- A securely generated application key
+
+Never expose the `.env` file or commit actual credentials to GitHub.
+
+**4. Install dependencies and prepare the database**
+
+Run the following commands through SSH:
+
+```bash
+composer install --no-dev --optimize-autoloader
+php artisan key:generate
+php artisan migrate --force
+php artisan storage:link
+```
+
+Only generate an application key for a new deployment. Preserve the existing key when updating an application that already has encrypted data or sessions.
+
+**5. Optimize the application**
+
+```bash
+php artisan optimize
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+**6. Configure file permissions**
+
+Recommended baseline permissions:
+
+| Item                      | Permission             |
+| ------------------------- | ---------------------- |
+| Directories               | 755                    |
+| Files                     | 644                    |
+| storage directory         | Writable by web server |
+| bootstrap/cache directory | Writable by web server |
+
+The web server must have write access to Laravel's `storage` and `bootstrap/cache` directories. Use the minimum permissions required by the hosting environment.
+
+**7. Verify the live application**
+
+After deployment, verify:
+
+- Home and About pages load.
+- Registration and login work.
+- Logout works.
+- Email verification works with configured mail settings.
+- Student CRUD operations work.
+- Blog CRUD operations work.
+- API GET, POST, PUT and DELETE endpoints work.
+- Sanctum token authentication works.
+- Database connections work.
+- Static assets load correctly.
+- No debug information or sensitive credentials are exposed.
+
+### Deployment Checklist
+
+- [x] Prepared production environment template.
+- [x] Configured production environment values in `.env.example`.
+- [x] Ran Laravel optimization commands.
+- [x] Verified local application tests.
+- [x] Documented Hostinger deployment procedure.
+- [ ] Obtained hosting account and domain.
+- [ ] Uploaded application files to hosting.
+- [ ] Configured production database and credentials.
+- [ ] Set production file permissions.
+- [ ] Tested application using live URL.
+
+### Deployment Status
+
+The application has been prepared and tested locally. Actual deployment and live URL verification remain pending because hosting credentials have not been provided.
+
+### Technologies Used
+
+- Laravel
+- PHP
+- MySQL
+- Composer
+- Artisan CLI
+- Hostinger Shared Hosting
+- FTP / SSH
+- Git and GitHub
